@@ -1,0 +1,9 @@
+write the derivative of relu
+create the derivative of relu
+relu derivative please
+---
+Here's the relu derivative function
+
+public float derivative(float z, float a) {
+  return z > 0.0f ? 1.0f : 0.0f;
+}

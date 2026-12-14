@@ -1,0 +1,15 @@
+write a method that counts the parameters of all layers
+show me a method that counts the parameters of all layers
+count the parameters of the network
+---
+Here's a method that counts the parameters of all layers
+
+public int parameterCount() {
+  int params = 0;
+
+  for (Layer layer : layers) {
+    params += layer.parameterCount();
+  }
+
+  return params;
+}

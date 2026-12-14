@@ -1,0 +1,9 @@
+write a method that returns the size of the dataset
+show me a method that returns the size of the dataset
+how many sequences are in the dataset
+---
+Here's a method that returns the size of the dataset
+
+public int size() {
+  return inputs.size();
+}

@@ -1,0 +1,19 @@
+write the gradient of the categorical cross entropy loss
+implement the categorical cross-entropy loss gradient
+show me the gradient of the categorical cross entropy
+---
+Here's the gradient of the categorical cross entropy loss
+
+private static final float EPS = 1e-7f;
+
+public void gradient(FMatrixRMaj predicted, FMatrixRMaj target, FMatrixRMaj dAOut) {
+  float[] predData = predicted.data;
+  float[] targData = target.data;
+  float[] outData = dAOut.data;
+  int length = predicted.getNumElements();
+  float scale = 1.0f / predicted.numRows;
+
+  for (int i = 0; i < length; i++) {
+    outData[i] = -scale * targData[i] / Math.max(EPS, predData[i]);
+  }
+}

@@ -1,0 +1,9 @@
+write a getter for the input schema
+implement a getter for the input schema
+return the input schema of the network
+---
+Here's a getter for the input schema
+
+public Schema inputSchema() {
+  return inputSchema;
+}

@@ -1,0 +1,16 @@
+write the gradient of the log cosh loss
+implement the log-cosh loss gradient
+show me the gradient of the log cosh loss
+---
+Here's the gradient of the log cosh loss
+
+public void gradient(FMatrixRMaj predicted, FMatrixRMaj target, FMatrixRMaj dAOut) {
+  float[] predData = predicted.data;
+  float[] targData = target.data;
+  float[] outData = dAOut.data;
+  float scale = 1.0f / predData.length;
+
+  for (int i = 0; i < predData.length; i++) {
+    outData[i] = scale * (float) Math.tanh(predData[i] - targData[i]);
+  }
+}

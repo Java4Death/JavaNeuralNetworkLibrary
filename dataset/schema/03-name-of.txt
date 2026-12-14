@@ -1,0 +1,9 @@
+write a method that returns the name of an element
+create a method that returns the name of an element
+get the name of the element by index
+---
+Here's a method that returns the name of an element
+
+public String nameOf(int elementIndex) {
+  return elementNames.get(elementIndex);
+}

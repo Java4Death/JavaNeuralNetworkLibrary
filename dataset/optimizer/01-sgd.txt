@@ -1,0 +1,28 @@
+write the sgd optimizer
+implement the SGD optimizer class
+show me the whole SGD class
+i need the sgd optimizer class
+write the stochastic gradient descent optimizer
+---
+Here's the SGD optimizer class
+
+public class SGD implements Optimizer {
+  private final float learningRate;
+
+  public SGD(float learningRate) {
+    this.learningRate = learningRate;
+  }
+
+  @Override
+  public void step(Layer[] layers) {
+    for (Layer layer : layers) {
+      FMatrixRMaj[] params = layer.parameters();
+      FMatrixRMaj[] grads = layer.gradients();
+
+      for (int i = 0; i < params.length; i++) {
+        // param = param - learningRate * grad
+        CommonOps_FDRM.addEquals(params[i], -learningRate, grads[i]);
+      }
+    }
+  }
+}

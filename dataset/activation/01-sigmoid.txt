@@ -1,0 +1,11 @@
+write a sigmoid function
+implement a sigmoid function
+implement a sigmoid activation
+i need the sigmoid of x
+write a method that returns sigmoid of argument called "x"
+---
+Here's the sigmoid function
+
+private static float sigmoid(float x) {
+  return 1.0f / (1.0f + (float) Math.exp(-x));
+}

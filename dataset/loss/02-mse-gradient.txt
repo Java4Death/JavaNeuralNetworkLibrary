@@ -1,0 +1,16 @@
+write the gradient of the mse loss
+implement the mse loss gradient
+show me the gradient of the mean squared error
+---
+Here's the gradient of the mse loss
+
+public void gradient(FMatrixRMaj predicted, FMatrixRMaj target, FMatrixRMaj dAOut) {
+  float[] predData = predicted.data;
+  float[] targData = target.data;
+  float[] outData = dAOut.data;
+  float scale = 2.0f / predData.length;
+
+  for (int i = 0; i < predData.length; i++) {
+    outData[i] = scale * (predData[i] - targData[i]);
+  }
+}

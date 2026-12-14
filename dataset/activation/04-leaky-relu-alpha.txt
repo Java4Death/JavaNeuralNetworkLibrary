@@ -1,0 +1,12 @@
+write the leaky relu activation with 0.01 alpha
+implement the leaky relu activation with 0.01 alpha
+leaky relu (0.01 alpha) function please
+implement the LeakyReLU with default 0.01 alpha activation function
+---
+Here's the leaky relu activation function with 0.01 alpha
+
+private static final float ALPHA = 0.01f;
+
+public static float apply(float x) {
+  return x > 0.0f ? x : ALPHA * x;
+}

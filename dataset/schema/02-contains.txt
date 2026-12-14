@@ -1,0 +1,9 @@
+write a method that checks if the schema contains an element
+implement a method that checks if the schema contains an element
+does the schema contain this element
+---
+Here's a method that checks if the schema contains an element
+
+public boolean contains(String elementName) {
+  return elementNames.contains(elementName);
+}

@@ -1,0 +1,9 @@
+write a method that returns the number of elements
+create a method that returns the number of elements
+how many elements are in the schema
+---
+Here's a method that returns the number of elements
+
+public int elementCount() {
+  return elementNames.size();
+}

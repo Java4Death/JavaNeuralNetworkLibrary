@@ -1,0 +1,17 @@
+write the mae loss
+implement the mae loss function
+compute the mean absolute error
+i need a method that computes the mae loss
+---
+Here's the mae loss function
+
+public float compute(FMatrixRMaj predicted, FMatrixRMaj target) {
+  float[] predData = predicted.data;
+  float[] targData = target.data;
+  float sum = 0.0f;
+
+  for (int i = 0; i < predData.length; i++) {
+    sum += Math.abs(predData[i] - targData[i]);
+  }
+  return sum / predData.length;
+}

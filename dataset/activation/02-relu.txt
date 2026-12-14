@@ -1,0 +1,11 @@
+write the relu activation
+create the relu activation
+show me a relu function
+implement a relu activation
+realize the standard ReLU function
+---
+Here's the relu activation function
+
+public float apply(float x) {
+  return Math.max(x, 0.0f);
+}

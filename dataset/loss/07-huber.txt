@@ -1,0 +1,21 @@
+write the huber loss
+implement the huber loss function
+compute the huber loss with delta 1.0
+---
+Here's the huber loss function
+
+public float compute(FMatrixRMaj predicted, FMatrixRMaj target) {
+  float[] predData = predicted.data;
+  float[] targData = target.data;
+  float sum = 0.0f;
+
+  for (int i = 0; i < predData.length; i++) {
+    float absDiff = Math.abs(predData[i] - targData[i]);
+    if (absDiff <= 1.0f) {
+      sum += 0.5f * absDiff * absDiff;
+    } else {
+      sum += absDiff - 0.5f;
+    }
+  }
+  return sum / predData.length;
+}

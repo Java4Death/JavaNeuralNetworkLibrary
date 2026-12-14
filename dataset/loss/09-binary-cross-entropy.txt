@@ -1,0 +1,21 @@
+write the binary cross entropy loss
+implement the binary cross-entropy loss function
+compute the binary cross entropy
+i need the bce loss
+---
+Here's the binary cross entropy loss function
+
+private static final float EPS = 1e-7f;
+
+public float compute(FMatrixRMaj predicted, FMatrixRMaj target) {
+  float[] predData = predicted.data;
+  float[] targData = target.data;
+  float sum = 0.0f;
+
+  for (int i = 0; i < predData.length; i++) {
+    float p = Math.clamp(predData[i], EPS, 1.0f - EPS);
+    float t = targData[i];
+    sum -= t * (float) Math.log(p) + (1.0f - t) * (float) Math.log(1.0f - p);
+  }
+  return sum / predData.length;
+}

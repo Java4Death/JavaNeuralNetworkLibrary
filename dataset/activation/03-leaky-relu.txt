@@ -1,0 +1,10 @@
+write the leaky relu activation
+implement the leaky relu activation
+leaky relu function please
+implement the LeakyReLU activation function
+---
+Here's the leaky relu activation function
+
+public float apply(float x) {
+  return x > 0.0f ? x : ALPHA * x;
+}

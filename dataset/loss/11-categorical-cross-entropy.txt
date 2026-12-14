@@ -1,0 +1,22 @@
+write the categorical cross entropy loss
+implement the categorical cross-entropy loss function
+compute the categorical cross entropy
+---
+Here's the categorical cross entropy loss function
+
+private static final float EPS = 1e-7f;
+
+public float compute(FMatrixRMaj predicted, FMatrixRMaj target) {
+  float[] predData = predicted.data;
+  float[] targData = target.data;
+  int length = predicted.getNumElements();
+  float sum = 0.0f;
+
+  for (int i = 0; i < length; i++) {
+    float t = targData[i];
+    if (t != 0.0f) {
+      sum -= t * (float) Math.log(Math.max(EPS, predData[i]));
+    }
+  }
+  return sum / predicted.numRows;
+}

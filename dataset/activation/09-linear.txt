@@ -1,0 +1,9 @@
+write the linear activation
+i need the linear activation
+show me a linear function
+---
+Here's the linear activation function
+
+public float apply(float x) {
+  return x;
+}

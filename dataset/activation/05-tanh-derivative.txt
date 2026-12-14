@@ -1,0 +1,10 @@
+write the derivative of tanh
+i need the derivative of tanh
+show me the tanh derivative
+implement the tanh derivative
+---
+Here's the tanh derivative function
+
+public float derivative(float z, float a) {
+  return 1.0f - a * a;
+}

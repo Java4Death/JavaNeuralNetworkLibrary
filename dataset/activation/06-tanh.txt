@@ -1,0 +1,9 @@
+write the tanh activation
+create the tanh activation
+i need a tanh function
+---
+Here's the tanh activation function
+
+public float apply(float x) {
+  return (float) Math.tanh(x);
+}

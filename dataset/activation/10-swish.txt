@@ -1,0 +1,9 @@
+write the swish activation
+implement the swish activation
+swish function please
+---
+Here's the swish activation function
+
+public float apply(float x) {
+  return x / (1.0f + (float) Math.exp(-x));
+}

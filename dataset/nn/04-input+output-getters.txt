@@ -1,0 +1,14 @@
+write a 2 methods that returns input and output NN schemas
+show me methods that returns input/output schema of neural network
+show me methods that returns input/output schema of NN
+show me methods that returns I/O schema of NN
+---
+Here's the getters for the input and output schema
+
+public Schema inputSchema() {
+  return inputSchema;
+}
+
+public Schema outputSchema() {
+  return outputSchema;
+}

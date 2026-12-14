@@ -1,0 +1,12 @@
+write a method that resets the state of every layer
+i need a method that resets the state of every layer
+function that reset the state of all layers
+write a resetState() function that resets the state of all layers inside the NN
+---
+Here's a method that resets the state of every layer
+
+public void resetState() {
+  for (Layer layer : layers) {
+    layer.resetState();
+  }
+}

@@ -1,0 +1,9 @@
+write the derivative of sigmoid
+implement the derivative of sigmoid
+show me the sigmoid derivative
+---
+Here's the sigmoid derivative function
+
+public float derivative(float z, float a) {
+  return a * (1.0f - a);
+}
