@@ -1,0 +1,10 @@
+JavaNeuralNetworkLibrary itself is licensed under the MIT License (see META-INF/LICENSE).
+
+JavaNeuralNetworkLibrary-<version>-all.jar bundles the following third-party software.
+
+EJML (Efficient Java Matrix Library) 0.44.0
+  Modules:   org.ejml:ejml-core, org.ejml:ejml-fdense
+  Copyright: Peter Abeles
+  Homepage:  https://ejml.org/
+  Source:    https://github.com/lessthanoptimal/ejml
+  License:   Apache License, Version 2.0 (see EJML-LICENSE-2.0.txt)

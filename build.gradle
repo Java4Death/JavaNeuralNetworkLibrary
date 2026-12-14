@@ -1,0 +1,114 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = 'dicves.jnnl'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    // Сборка всегда идёт на JDK 25, каким бы JDK ни был запущен сам Gradle.
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+
+    // Вместе с основным jar собираем -sources.jar и -javadoc.jar.
+    withSourcesJar()
+    withJavadocJar()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:6.0.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Parameter/Layer публично экспонируют типы EJML => api, не implementation.
+    // Из EJML нужны только float-матрицы: ejml-fdense и ejml-core (приходит транзитивно).
+    api 'org.ejml:ejml-fdense:0.44.0'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// Исходники и javadoc в UTF-8 (в комментариях есть кириллица).
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    // Не валим сборку из-за строгого doclint: это не мешает читать javadoc.
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+// Лицензия библиотеки (MIT) кладётся во все jar: основной, -all, -sources и -javadoc.
+tasks.withType(Jar).configureEach {
+    from('LICENSE') {
+        into 'META-INF'
+    }
+}
+
+// Основной jar — только классы библиотеки: EJML приходит потребителю зависимостью из POM.
+// Для запуска без внешних зависимостей рядом собирается -all.jar с классами EJML внутри.
+def fatJar = tasks.register('fatJar', Jar) {
+    group = 'build'
+    description = 'Собирает jar с классами библиотеки и всех runtime-зависимостей.'
+    archiveClassifier = 'all'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    from sourceSets.main.output
+
+    from({ configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }) {
+        // Не тащим чужие манифесты, подписи, индексы и module-info:
+        // они относятся к отдельным jar-файлам и конфликтуют при склейке.
+        exclude 'META-INF/MANIFEST.MF'
+        exclude 'META-INF/INDEX.LIST'
+        exclude 'META-INF/*.SF'
+        exclude 'META-INF/*.DSA'
+        exclude 'META-INF/*.RSA'
+        exclude 'module-info.class'
+        exclude 'META-INF/versions/**/module-info.class'
+    }
+
+    // Лицензии упакованных зависимостей (EJML — Apache-2.0).
+    from('licenses') {
+        into 'META-INF/licenses'
+    }
+}
+
+tasks.named('assemble') {
+    dependsOn fatJar
+}
+
+// Публикация в локальный Maven-репозиторий: build/repo (./gradlew publish)
+// или в ~/.m2 (./gradlew publishToMavenLocal).
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            artifact fatJar
+
+            pom {
+                name = 'JavaNeuralNetworkLibrary'
+                description = 'Небольшая нейросетевая библиотека на Java: Dense/GRU/LSTM слои, обучение, датасеты и сериализация.'
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://opensource.org/license/mit'
+                    }
+                }
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = 'local'
+            url = layout.buildDirectory.dir('repo')
+        }
+    }
+}
