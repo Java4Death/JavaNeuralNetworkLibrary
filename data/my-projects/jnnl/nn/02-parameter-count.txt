@@ -2,6 +2,10 @@ write a method that counts the parameters of all layers
 show me a method that counts the parameters of all layers
 count the parameters of the network
 ---
+the user need the number of all parameters
+every layer has a parameterCount() method
+sum that for every layer
+---
 Here's a method that counts the parameters of all layers
 
 public int parameterCount() {

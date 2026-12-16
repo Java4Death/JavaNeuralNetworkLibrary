@@ -4,6 +4,12 @@ show me the whole SGD class
 i need the sgd optimizer class
 write the stochastic gradient descent optimizer
 ---
+the user need the SGD optimizer class
+SGD is stochastic gradient descent
+it need the learningRate
+step: for every layer, for every param
+param = param - learningRate * grad
+---
 Here's the SGD optimizer class
 
 public class SGD implements Optimizer {

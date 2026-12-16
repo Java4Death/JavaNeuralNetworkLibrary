@@ -3,6 +3,11 @@ implement the mse loss function
 compute the mean squared error
 i need a method that computes the mse loss
 ---
+the user need the mse loss
+mse is the mean squared error
+for every element: diff * diff
+return the mean: sum / length
+---
 Here's the mse loss function
 
 public float compute(FMatrixRMaj predicted, FMatrixRMaj target) {
